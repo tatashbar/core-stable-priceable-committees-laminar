@@ -1,0 +1,3 @@
+ARTIFACT m 4 k 3 [[0, 1], [0, 2], [0]] [0.04062502117351284, 6.731061268545467e-10, 0.9593749781533809] smallest weight 6.731e-10 exact committee (0, 1, 2) eps 1.0 r 6.731061268545467e-10
+ARTIFACT m 6 k 4 [[0, 4, 5], [0, 3]] [0.9999999991463461, 8.536539179628989e-10] smallest weight 8.537e-10 exact committee (0, 3, 4, 5) eps 1.0 r 8.536539179628989e-10
+seed 1 profiles 60000 float-fail 2 real-fail 0

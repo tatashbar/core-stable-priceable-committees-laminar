@@ -1,0 +1,1 @@
+random 16 x 700: profiles (profile, k) = 11200, constructions (choices of Z) = 11605, with >= 2 tight nodes = 1021, core-checked = 11605, failures = 0

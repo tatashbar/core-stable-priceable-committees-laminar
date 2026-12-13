@@ -1,0 +1,4 @@
+seed 61 K [6, 7, 8] profiles 5000
+FINAL phragmen {'tested': 5000, 'fail': 0, 'fail_not_core': 0, 'ejr_fail': 0} by k (tested, fail): {6: [1760, 0], 7: [1654, 0], 8: [1586, 0]}
+FINAL mesr_max {'tested': 4989, 'fail': 0, 'fail_not_core': 0, 'ejr_fail': 0} by k (tested, fail): {6: [1757, 0], 7: [1650, 0], 8: [1582, 0]}
+FINAL mesr_min {'tested': 4989, 'fail': 0, 'fail_not_core': 0, 'ejr_fail': 0} by k (tested, fail): {6: [1757, 0], 7: [1650, 0], 8: [1582, 0]}

@@ -1,0 +1,29 @@
+1. Example after Corollary 4.6: n = 1, k = 2, q = 1/2
+   H = [0, 1] ; {a,b} has no price system (exact LP status: infeasible)
+   {a,d} at r = 3/10: (B), (E), (PS) hold; sum over N_b of w M = 3/10 < q
+2. Example 7.2: candidates a, b, c, d, x; k = 4; voters {x} x1, {a,b,c,d,x} x3, {a,b,c,d} x2
+   n = 6  q = 3/2  supports (a,b,c,d,x) = ['5', '5', '5', '5', '4']
+   core: no blocking set T (enumeration of all T with |T| <= k)
+   price system at r = 5/4 (each of the five voters pays 1/4 to each winner): (B), (E), (PS) hold; sum over N_x of w*leftover = 1
+   largest price of a price system for W (exact LP): 5/4
+   hand bound: sum over N_x of M >= 1 + 3/5 = 8/5 > q; exact minimum over all price systems: 17/10
+   MES at r = 6/5 elects [0, 1, 2, 3]
+   MES at r = 5/4 elects [0, 1, 2, 3]
+   MES at r = 20/17 elects all 5 candidates
+   MES at r = 5/4 + 1/1000 elects abcx (not W)
+   MES at r = 5/4 pays 1/4 per voter and winner, i.e. exactly the price system above
+   other committees of size 4 (exact best margin q - max_d sum_{N_d} w M, or no price system):
+      abcd margin -1/5
+      abcx margin 2/5
+      abdx margin 2/5
+      acdx margin 2/5
+      bcdx margin 2/5
+3. Remark 5.7: two parties of weight 1 with lists of length 2, k = 2 (n = 2, q = 1)
+   r = 1 : max over losers of sum w M = 1
+   r = 1/2 : max over losers of sum w M = 1/2
+4. Open problem 3: one voter type of weight 1 approving {a,b,c}, k = 2: Phragmen's own payments
+   sum over N_c of w M = 1/2 = q, so (*) fails with equality
+   with other payments the least value is 1/3 < q
+5. Section 8: four voters of weight 1/2 approving {x,a}, {x,c}, {a}, {c}; X affordable at price 1 iff |Y| <= w(union of N_c, c in Y) for all Y in X
+   {x} is affordable and maximal ({x,a}, {x,c} are not affordable); {a,c} is affordable
+all checks passed

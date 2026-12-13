@@ -1,0 +1,1 @@
+seed 5 {'prof': 2000, 'phC': 0, 'mesown_fail_lowest': 45, 'mesown_fail_any': 211, 'mes_none': 0, 'mes_notcore': 0}

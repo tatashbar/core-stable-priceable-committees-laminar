@@ -1,0 +1,5 @@
+lowest exact-3 grid price 1969803/8000000 0.246225375 q 0.3333
+W [6, 2, 4]
+ loser 0 sum leftover 0.2430496179799427 <= r True  sum M / q 1.0226916546955556
+ loser 3 sum leftover 0.24573138202005732 <= r True  sum M / q 1.0815376432342374
+ loser 5 sum leftover 0.227557125 <= r True  sum M / q 0.6827396489648965

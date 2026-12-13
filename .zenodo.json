@@ -1,0 +1,110 @@
+{
+  "title": "Core-Stable Committees That Are Priceable: The Laminar Case",
+  "upload_type": "publication",
+  "publication_type": "technicalnote",
+  "publication_date": "2026-12-13",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>In approval-based committee elections the core is known to be non-empty (Becker, Greger and Peters, 2026), and Berker et al. (2025) asked whether some core-stable committee is always (weakly) priceable. The weak version is already settled by combining the results of Becker, Greger and Peters with an observation of Berker et al.: core+ committees are (frugal) Lindahl priceable, hence weakly priceable; we include a direct short proof. For priceability in the sense of Peters and Skowron we isolate a sufficient condition, <em>q-stable PS priceability</em>: a Peters&ndash;Skowron price system that bounds, for every losing candidate, the total over its supporters of the larger of leftover and largest single payment strictly by the Hare quota. We prove that it implies priceability and core stability, and core+ for rational weights. Our main result is that the condition can always be met when the supporter sets of the candidates form a laminar family and at least k candidates are approved (nested districts of any depth, arbitrary positive voter weights, ties allowed). The witness is the Method of Equal Shares at the critical (lowest) price, with its own payments and a simple tie repair. On these profiles the committee is therefore core-stable and priceable, and, for rational weights, core+ for every quota in (n/(k+1), n/k] and even stable-priceable in the sense of Peters, Pierczyński, Shah and Skowron. Parts of this were known: laminar profiles are voter-interval profiles, on which core-stable committees exist for rational weights by a result of Pierczyński and Skowron, and on party-approval profiles, where every candidate has at least k clones, results of Gölz and Yaghoubizade give a committee that is core-stable and priceable. What we add is the condition with its lemma, the joint statement for laminar profiles, which allows capped clone sets and real weights, and its party-list case, D'Hondt at the lowest Jefferson price with a joint certificate. We also prove a reduction to high-support candidates and a conditional extension to profiles whose high-support candidates are laminar, and we give a six-voter example of a committee that is core-stable and priceable but not q-stably PS-priceable. On the known profile of Brill, Freeman, Janson and Lackner on which sequential Phragmén violates EJR, another committee meets our condition. The general question remains open; we report computational evidence and the obstacles we see.</p><p>The Python programs and their saved outputs are at https://github.com/tatashbar/core-stable-priceable-committees-laminar, in the folder code/, whose README gives the command and run time of each program. They check the examples of the note exactly, check the main theorem with two separately written exact checkers (random laminar profiles, and all small forests exhaustively), check the party-list corollary and the two-phase lemma, and run the random floating-point searches of the section on computational evidence, in which every apparent failure of the floating-point linear program is re-solved with an exact rational simplex. The proofs establish the results; the programs check examples and finite instances.</p><p><strong>How this work was carried out.</strong> The modeling work in this note was carried out by the author with the use of two AI systems, Astra 6.2 (OpenAI) and Claude Fable 5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the condition, the results, the examples and the first version of the text and programs were obtained mainly with Astra 6.2; Claude Fable 5.2 carried out the independent checks of the proofs, reran the programs, searched for earlier work and made the corrections that came out of the checks (credits to earlier work, hypotheses added to several statements, a smaller separating example, the known profile of Brill, Freeman, Janson and Lackner in place of a larger example, corrected theorem numbers, and an account of the computations limited to what the saved outputs support). The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments in separate readings and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: text and saved outputs CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "approval-based committee elections",
+    "proportional representation",
+    "core",
+    "priceability",
+    "stable priceability",
+    "Method of Equal Shares",
+    "laminar families",
+    "D'Hondt method",
+    "computational social choice"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1007/s00355-016-1019-3",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s10107-023-01926-8",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1609/aaai.v34i02.5553",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-031-22832-2_17",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1145/3391403.3399465",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1609/aaai.v35i6.16710",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-031-22832-2_18",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2609.11912",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2512.16895",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1911.08365",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2102.12305",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2608.27605",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2209.14468",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1911.11747",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2008.13276",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2108.01987",
+      "relation": "cites",
+      "scheme": "arxiv"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "version": "v1.0"
+}

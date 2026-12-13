@@ -1,0 +1,1 @@
+all assertions passed; seeds 0 20000 certified 16549 degenerate/skipped 3451 with >=2 tight nodes 1474 core-enumerated 9425 with more than k approved 13622

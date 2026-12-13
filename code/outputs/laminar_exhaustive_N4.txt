@@ -1,0 +1,1 @@
+exhaustive N=4 Lmax=2 own weights [1, 2]: profiles (profile, k) = 285120, constructions (choices of Z) = 338716, with >= 2 tight nodes = 125880, core-checked = 338716, failures = 0

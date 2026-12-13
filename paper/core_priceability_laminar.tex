@@ -1,0 +1,447 @@
+\documentclass[11pt]{article}
+% core_priceability_laminar.tex -- "Core-Stable Committees That Are Priceable: The Laminar Case".
+% One flat file; pdflatex only, three passes.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Core-Stable Committees That Are Priceable: The Laminar Case},pdfauthor={Tohid Atashbar}]{hyperref}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{construction}[theorem]{Construction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{N}
+\newcommand{\C}{C}
+\newcommand{\W}{W}
+\newcommand{\om}{\omega}
+\newcommand{\Par}{\mathrm{par}}
+\newcommand{\Star}{\textup{($\ast$)}}
+
+\title{Core-Stable Committees That Are Priceable\\[0.6ex] \large The Laminar Case}
+\author{Tohid Atashbar\thanks{The views expressed in this note are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 13 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent In approval-based committee elections the core is known to be non-empty (Becker, Greger and Peters, 2026), and Berker et al.\ (2025) asked whether some core-stable committee is always (weakly) priceable. The weak version is already settled by combining the results of Becker, Greger and Peters with an observation of Berker et al.: core+ committees are (frugal) Lindahl priceable, hence weakly priceable; we include a direct short proof. For priceability in the sense of Peters and Skowron we isolate a sufficient condition, \emph{$q$-stable PS priceability}: a Peters--Skowron price system that bounds, for every losing candidate, the total over its supporters of the larger of leftover and largest single payment strictly by the Hare quota. We prove that it implies priceability and core stability, and core+ for rational weights. Our main result is that the condition can always be met when the supporter sets of the candidates form a laminar family and at least $k$ candidates are approved (nested districts of any depth, arbitrary positive voter weights, ties allowed). The witness is the Method of Equal Shares at the critical (lowest) price, with its own payments and a simple tie repair. On these profiles the committee is therefore core-stable and priceable, and, for rational weights, core+ for every quota in $(n/(k+1),n/k]$ and even stable-priceable in the sense of Peters, Pierczy\'nski, Shah and Skowron. Parts of this were known: laminar profiles are voter-interval profiles, on which core-stable committees exist for rational weights by a result of Pierczy\'nski and Skowron, and on party-approval profiles, where every candidate has at least $k$ clones, results of G\"olz and Yaghoubizade give a committee that is core-stable and priceable. What we add is the condition with its lemma, the joint statement for laminar profiles, which allows capped clone sets and real weights, and its party-list case, D'Hondt at the lowest Jefferson price with a joint certificate. We also prove a reduction to high-support candidates and a conditional extension to profiles whose high-support candidates are laminar, and we give a six-voter example of a committee that is core-stable and priceable but not $q$-stably PS-priceable. On the known profile of Brill, Freeman, Janson and Lackner on which sequential Phragm\'en violates EJR, another committee meets our condition. The general question remains open; we report computational evidence and the obstacles we see.
+\end{abstract}
+
+\noindent\textbf{Keywords:} approval-based committee elections; proportional representation; core; priceability; stable priceability; Method of Equal Shares; laminar families; D'Hondt method; computational social choice.
+
+\section{Introduction}\label{sec:intro}
+
+In an approval-based committee election, $n$ voters approve subsets of $m$ candidates and a committee of $k$ candidates is chosen. Two families of proportionality requirements have been studied intensively. The first is \emph{core stability}~\cite{ABCEFW17}: no group of voters that is large enough to ``afford'' a set $T$ of candidates under the Hare quota $q=n/k$ should all strictly prefer $T$ to the committee. Whether a core-stable committee always exists was a long-standing open problem. Becker, Greger and Peters~\cite{BGP26} recently resolved it positively by proving that a stronger property, \emph{core+}, can always be satisfied. The second family consists of market-based notions. A committee is \emph{priceable} in the sense of Peters and Skowron~\cite{PS20} if voters with equal budgets can buy it at a common price, with no unelected candidate whose supporters still hold more than the price. Sequential Phragm\'en and the Method of Equal Shares (MES, with a suitable completion, for example by continuing with Phragm\'en's rule from the leftover budgets) always output priceable committees~\cite[Prop.~2 and the remark after it]{PS20}. Munagala, Shen and Wang~\cite{MSW22} introduced a Lindahl-type relaxation that Berker et al.~\cite{BTCGHX25} call \emph{weak priceability}.
+
+Berker et al.~\cite{BTCGHX25} close their paper with the question:
+\begin{quote}
+\emph{Does there exist a profile for which no core-stable committee satisfies (weak) priceability?}
+\end{quote}
+The two properties pull in different directions. Priceability forces a uniform price and so ties the payment for every winner to the same number. The core, on the other hand, is a statement about all coalitions and all deviations. The harmonic-entropy committees of~\cite{BGP26} are core+ but can fail Peters--Skowron priceability~\cite[App.~D]{BGP26}. Conversely, the priceable committees produced by sequential Phragm\'en can fail even EJR~\cite[Ex.~6.9]{BFJL24}, and hence the core.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*]
+\item \emph{Weak priceability (Section~\ref{sec:weak}).} Every core+ committee is core-stable and weakly priceable (Proposition~\ref{prop:weak}). This is an immediate consequence of known results: core+ coincides with frugal Lindahl priceability~\cite[Prop.~A.4]{BGP26}, a notion introduced by G\"olz and Yaghoubizade~\cite{GY26}, and Lindahl priceability implies weak priceability, as noted in~\cite{BTCGHX25}. Together with the existence of core+ committees~\cite{BGP26} this settles the ``weak'' half of the question: no such profile exists. We include a direct proof of a few lines because it isolates what remains open.
+\item \emph{A sufficient condition (Section~\ref{sec:cond}).} We define \emph{$q$-stable PS priceability}: a Peters--Skowron price system in which, for every losing candidate $d$, the supporters' values $M_i=\max(\text{leftover}_i,\text{largest payment}_i)$ sum to less than $q$. We prove that it implies priceability and core stability, for arbitrary positive weights, and core+ for rational weights (Lemma~\ref{lem:C}). We also show that only high-support candidates matter (Lemmas~\ref{lem:low} and~\ref{lem:reduction}), which settles the case of at most one high-support candidate (Corollary~\ref{cor:H1}).
+\item \emph{Main theorem (Section~\ref{sec:laminar}).} If the supporter sets $\{N_c\}$ form a laminar family and at least $k$ candidates are approved, then MES at the critical price $r^*$, with its own equal-share payments and a tie repair, yields a $q$-stably PS-priceable committee (Theorem~\ref{thm:H}). Consequently a committee that is core-stable and priceable exists on every laminar profile with at least $k$ approved candidates, for arbitrary positive weights. For rational weights it is also core+ at every quota in $(n/(k+1),n/k]$, and it is stable-priceable in the sense of~\cite{PPSS21}. Party-list profiles are the depth-one case, where the construction is D'Hondt at the lowest Jefferson price (Corollary~\ref{cor:party}). The existence of \emph{core-stable} committees on laminar profiles is not new (see below); what is new is the joint statement.
+\item \emph{Partial extension (Section~\ref{sec:beyond}).} If only the \emph{high-support} candidates have laminar supporter sets, a two-phase MES gives the~\Star\ part of the condition at every price $r<q$ that elects exactly $k$ candidates (Lemma~\ref{lem:T}). What remains open there is an exact-size statement.
+\item \emph{Examples (Section~\ref{sec:neg}).} (a)~Sequential Phragm\'en cannot serve as a general witness: on the profile of~\cite[Ex.~6.9]{BFJL24} ($24$ voters, $k=12$) it violates EJR, while the committee $\{a,c_2,\dots,c_{12}\}$ is $q$-stably PS-priceable (even stable-priceable) at price $5/3$ (Proposition~\ref{prop:bfjl}). (b)~A profile with $6$ voters and $k=4$, with a committee that is core-stable and priceable, and is even elected by MES at a price below $q$, but is not $q$-stably PS-priceable (Proposition~\ref{prop:sep}). So the condition is a selection device, not a characterization.
+\item \emph{Evidence and open problems (Section~\ref{sec:emp}).} In our random searches no profile was found on which the condition fails for every committee.
+\end{enumerate}
+
+\paragraph{What was known.} Laminar profiles are voter-interval profiles: order the voters by a depth-first traversal of the forest of Section~\ref{sec:laminar} (voters by the deepest node containing them, abstainers last); then the supporters of every candidate form an interval. So for rational weights the existence of a core-stable committee on laminar profiles already follows from Pierczy\'nski and Skowron~\cite{PiSk22}, who show that the core is non-empty on the voter-interval domain (rational weights reduce to unweighted profiles by replicating voters, and the copies stay adjacent). For party-approval (apportionment) profiles, in which every candidate has at least $k$ clones, a core-stable and priceable committee is already known to exist: locally PAV-optimal committees are Lindahl priceable, hence core-stable, and priceable~\cite[Thms.~2.2 and~2.3]{GY26}. On party-approval profiles the existence of core-stable committees was shown by Brill, G\"olz, Peters, Schmidt-Kraepelin and Wilker~\cite{BGPSW}. On party-list profiles the priceable committees are exactly the D'Hondt committees~\cite[Thm.~3]{PS20}. Peters and Skowron~\cite[Defs.~2--3, Thm.~1]{PS20} define \emph{laminar instances} recursively: unanimous profiles, peeling off a unanimously approved candidate, and disjoint sums with equal voters-per-seat ratios; they show that sequential Phragm\'en and MES satisfy \emph{laminar proportionality} on them. In such instances the supporter sets are laminar, so they are a special case of the profiles considered here. Our laminar class allows nodes with fewer than $k$ clones (capped lists), arbitrary weights (no exact proportionality of the splits), and real weights; and our concern is the joint attainability of core stability and priceability. For laminar profiles and for party-list profiles with caps we did not find an earlier statement of a committee that is core-stable and priceable.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\paragraph{Profiles.} Let $\N$ be a finite set of voters with positive weights $\om_i>0$ and $\C$ a finite set of $m$ candidates. Voter $i$ approves $A_i\subseteq \C$ (possibly $A_i=\emptyset$). For $S\subseteq \N$ put $\om(S)=\sum_{i\in S}\om_i$ and $n=\om(\N)$. Write $N_c=\{i: c\in A_i\}$ and $\sigma(c)=\om(N_c)$ (the \emph{support} of $c$). A candidate is \emph{approved} if $N_c\ne\emptyset$. A \emph{committee} is a set $\W\subseteq \C$ with $|\W|=k$. The Hare quota is $q=n/k$. Unweighted profiles are the case $\om\equiv 1$. Profiles with integral weights are equivalent to unweighted profiles with repeated ballots. All notions below are invariant under scaling all weights by a positive constant, provided prices and quotas are scaled along with them. Hence rational weights are equivalent to unweighted profiles. We write $u_i(T)=|A_i\cap T|$.
+
+\begin{definition}[Core, EJR]\label{def:core}
+A pair $(S,T)$ with $\emptyset\ne S\subseteq \N$ and $T\subseteq \C$ \emph{blocks} $\W$ if $\om(S)\ge |T|\,q$ and $u_i(T)>u_i(\W)$ for all $i\in S$. $\W$ is \emph{core-stable} if no pair blocks it~\cite{ABCEFW17}. $\W$ satisfies EJR~\cite{ABCEFW17} if for every $\ell\ge1$ and every $S$ with $\om(S)\ge \ell q$ and $|\bigcap_{i\in S}A_i|\ge \ell$ some $i\in S$ has $u_i(\W)\ge\ell$. Core stability implies EJR: if EJR fails for $(S,\ell)$, then $S$ together with any $\ell$ commonly approved candidates blocks $\W$.
+\end{definition}
+
+\begin{definition}[PS priceability~\cite{PS20}]\label{def:PS}
+A \emph{price system} for $\W$ consists of a price $r>0$ and payments $y_{ic}\ge0$ per unit of weight, defined for $i\in\N$ and $c\in A_i\cap\W$, such that
+\begin{align*}
+&\text{(B)}\quad s_i:=\textstyle\sum_{c\in A_i\cap \W} y_{ic}\le 1 \text{ for all } i, \qquad\text{leftover } \ell_i:=1-s_i;\\
+&\text{(E)}\quad \textstyle\sum_{i\in N_c}\om_i\, y_{ic}=r \text{ for all } c\in \W;\\
+&\text{(PS)}\quad \textstyle\sum_{i\in N_d}\om_i\,\ell_i\le r \text{ for all } d\in \C\setminus \W.
+\end{align*}
+$\W$ is \emph{(PS-)priceable} if it admits a price system.
+\end{definition}
+
+For unweighted profiles this is exactly the definition of~\cite{PS20}: voters pay only for approved candidates, spend at most one unit, every winner collects exactly $r$, losers collect nothing, and no loser's supporters hold more than $r$ in total. If fewer than $k$ candidates are approved, no committee is priceable, because a winner without supporters cannot collect $r>0$. We therefore always assume that at least $k$ candidates are approved.
+
+\begin{definition}[Weak priceability~\cite{MSW22,BTCGHX25}]\label{def:weak}
+$\W$ is \emph{weakly priceable} if there are prices $\pi_{ic}\ge 0$ ($i\in\N$, $c\in\C$) with
+(W1) $\sum_{i\in N}\om_i\pi_{ic}\le q$ for every $c\in\C$, and
+(W2) $\pi_{id}+\sum_{c\in A_i\cap\W}\pi_{ic}>1$ for every $i\in\N$ and every $d\in A_i\setminus \W$.
+\end{definition}
+
+Berker et al.\ show that every PS-priceable committee is weakly priceable~\cite[Prop.~17]{BTCGHX25}.
+
+\begin{definition}[Core+ via payments~{\cite[Thm.~3.2]{BGP26}}]\label{def:coreplus}
+Let $n/(k+1)<q'\le n/k$ and let the profile be unweighted. Becker, Greger and Peters define core+ through fractional blocking coalitions. They prove that $\W$ satisfies core+ at quota $q'$ \emph{if and only if} there are reserves $\rho_i\in[0,1]$ and payments $p_{ic}\in[0,1]$ ($c\in A_i\cap\W$) such that
+\begin{align*}
+&\text{(P1)}\ \rho_i+\textstyle\sum_{c\in A_i\cap\W}p_{ic}=1;\qquad
+\text{(P2)}\ \rho_i\ge p_{ic};\\
+&\text{(P3)}\ \textstyle\sum_{i\in N_d}\rho_i<q'\ (d\notin\W);\quad
+\text{(P4)}\ \textstyle\sum_{i\in N_c}p_{ic}\le q'\ (c\in\W).
+\end{align*}
+Core+ implies core stability, and a core+ committee exists for every (unweighted) profile~\cite{BGP26}. For a profile with rational weights we say that $\W$ satisfies core+ at quota $q'$ if it does so in the unweighted profile obtained by scaling all weights to integers and replacing each voter of weight $\om_i$ by $\om_i$ unit voters (with $q'$ scaled by the same factor).
+\end{definition}
+
+\begin{definition}[Stable priceability~\cite{PPSS21}]\label{def:stable}
+Peters, Pierczy\'nski, Shah and Skowron~\cite{PPSS21} work with unweighted voters, a price $p$ and payment functions $p_i\colon C\to[0,p]$. In our notation their conditions (C1)--(C4) say that voters pay only for approved winners and that (B) and (E) hold; their condition (C5) is (PS). They call a price system \emph{stable} if it satisfies (C1)--(C4) and a condition (S5), which excludes deviations of groups of voters to sets of new candidates; by~\cite[Thm.~1]{PPSS21}, under (C1)--(C4) condition (S5) is equivalent to their inequality~(3), which in our notation reads
+\[
+\textstyle\sum_{i\in N_d}\max\bigl(\ell_i,\ \max_{c\in A_i\cap\W}y_{ic}\bigr)\le r\qquad\text{for every } d\in\C\setminus\W .
+\]
+This inequality implies (PS). A committee is \emph{stable-priceable} if a stable price system supports it, and \emph{feasible} if it has exactly $k$ members. A feasible stable-priceable committee is in the core~\cite[Thm.~3]{PPSS21} (their core is that of Definition~\ref{def:core}), and there are elections in which no feasible committee is stable-priceable~\cite[Thm.~2]{PPSS21}. For weighted profiles we call a price system \emph{stable} if $\sum_{i\in N_d}\om_i\max(\ell_i,\max_{c\in A_i\cap\W}y_{ic})\le r$ for every $d\in\C\setminus\W$. For rational weights this is inequality~(3) of~\cite{PPSS21} in the replicated unweighted profile (all copies of a voter make the same payments); for other weights it is our extension of their notion, to which their results are not applied here.
+\end{definition}
+
+\paragraph{MES at a fixed price.} For a price $r>0$, the \emph{Method of Equal Shares at price $r$}, $\mathrm{MES}(r)$, gives every voter budget $b_i=1$ per unit of weight. An unbought candidate $c$ is \emph{affordable} if $\sum_{i\in N_c}\om_ib_i\ge r$. Its \emph{equal-share level} $\tau_c$ is the least $\tau$ with $\sum_{i\in N_c}\om_i\min(b_i,\tau)=r$. In each round an affordable candidate with the least $\tau_c$ is bought (ties are broken by a fixed rule), and each $i\in N_c$ pays $\min(b_i,\tau_c)$. The rule stops when no unbought candidate is affordable. The output may have any size. The Method of Equal Shares of~\cite{PS20,PPS21} (called Rule~X in earlier versions of~\cite{PS20}) is MES at the price $q$, followed by a completion step. By construction, $\mathrm{MES}(r)$ together with its own payments satisfies (B), (E) and (PS) for the committee it outputs.
+
+\paragraph{Sequential Phragm\'en.} Voters earn money continuously at unit rate (per unit of weight). At the first moment at which the supporters of an unelected candidate hold one unit in total, that candidate is elected, and its supporters' money is reset to $0$. With loads $x_i$ (the time of $i$'s last reset), the next election time for $c$ is $t_c=(1+\sum_{i\in N_c}\om_ix_i)/\sigma(c)$. Sequential Phragm\'en always outputs a priceable committee~\cite[Prop.~2]{PS20}, but it can violate EJR~\cite[Ex.~6.9]{BFJL24}.
+
+\section{Weak priceability is always compatible with the core}\label{sec:weak}
+
+\begin{proposition}\label{prop:weak}
+Let $\W$ satisfy core+ at quota $q=n/k$ (unweighted profile). Then $\W$ is core-stable and weakly priceable. Consequently, for every unweighted profile and every $k$, some committee is core-stable and weakly priceable.
+\end{proposition}
+
+\begin{proof}
+Core+ implies core stability~\cite{BGP26}. Take $(\rho,p)$ satisfying (P1)--(P4) with $q'=q$. Because (P3) is strict and there are finitely many losers, there is $\delta>0$ with $\sum_{i\in N_d}(\rho_i+\delta)<q$ for every $d\notin\W$. Put $\pi_{ic}=p_{ic}$ for $c\in A_i\cap \W$, $\pi_{id}=\rho_i+\delta$ for $d\in A_i\setminus\W$, and $\pi_{ic}=0$ for $c\notin A_i$. (W1) holds for winners by (P4) and for losers by the choice of $\delta$. For (W2), (P1) gives $\pi_{id}+\sum_{c\in A_i\cap\W}\pi_{ic}=\rho_i+\delta+(1-\rho_i)=1+\delta>1$. The second sentence follows from the existence of core+ committees~\cite{BGP26}.
+\end{proof}
+
+The argument does not use (P2). Equivalently, core+ coincides with \emph{frugal Lindahl priceability} (introduced by G\"olz and Yaghoubizade~\cite{GY26})~\cite[Prop.~A.4]{BGP26}, and Lindahl priceability implies weak priceability, as noted in~\cite{BTCGHX25}. What was missing at the time of~\cite{BTCGHX25} was existence, which~\cite{BGP26} supplies. The rest of this note concerns the remaining, \emph{Peters--Skowron} version of the question.
+
+\section{A sufficient condition: \texorpdfstring{$q$}{q}-stable priceability}\label{sec:cond}
+
+For a price system $(r,y)$ for $\W$, set
+\[
+M_i:=\max\Bigl(\ell_i,\ \max_{c\in A_i\cap\W}y_{ic}\Bigr)\in[0,1]\qquad(\max\emptyset:=0).
+\]
+
+\begin{definition}\label{def:qstable}
+$\W$ is \emph{$q$-stably PS-priceable} if it has a price system $(r,y)$ such that
+\[
+\Star\qquad \sum_{i\in N_d}\om_i M_i<q\qquad\text{for every } d\in\C\setminus\W .
+\]
+\end{definition}
+
+Stable priceability (Definition~\ref{def:stable}) asks for $\sum_{N_d}\om_iM_i\le r$ instead: condition~\Star\ is inequality~(3) of~\cite{PPSS21} with the price $r$ on the right-hand side replaced by the quota $q$, and with strict inequality. Since $r\le q$ for every price system (Lemma~\ref{lem:C}(a)), condition~\Star\ is weaker whenever $r<q$. This matters: feasible stable-priceable committees need not exist~\cite[Thm.~2]{PPSS21}, whereas we know of no profile without a $q$-stably PS-priceable committee.
+
+\begin{conjecture}\label{conj:C}
+Every profile with at least $k$ approved candidates has a $q$-stably PS-priceable committee.
+\end{conjecture}
+
+\begin{lemma}\label{lem:C}
+\begin{enumerate}[label=(\alph*)]
+\item Every price system $(r,y)$ for $\W$ has $kr\le n$, that is, $r\le q$.
+\end{enumerate}
+Let now $(r,y)$ be a price system for $\W$ satisfying~\Star. Then
+\begin{enumerate}[label=(\alph*),start=2]
+\item $\W$ is PS-priceable, weakly priceable and core-stable (arbitrary positive weights);
+\item if the weights are rational, $\W$ satisfies core+ at quota $q$.
+\end{enumerate}
+More generally, (b) and (c) hold at any quota $q'\in(n/(k+1),n/k]$ for which $r\le q'$ and $\sum_{i\in N_d}\om_iM_i<q'$ for all $d\notin\W$.
+\end{lemma}
+
+\begin{proof}
+(a) By (E), $kr=\sum_{c\in\W}\sum_{i\in N_c}\om_iy_{ic}=\sum_i\om_is_i\le n$.
+
+(b) PS priceability is given. Weak priceability (which also follows from~\cite[Prop.~17]{BTCGHX25} for unweighted profiles) can be seen directly. Choose $\delta>0$ with $\sum_{N_d}\om_i(M_i+\delta)<q$ for all losers $d$. Put $\pi_{ic}=y_{ic}$ for $c\in A_i\cap\W$, $\pi_{id}=M_i+\delta$ for $d\in A_i\setminus\W$, and $0$ otherwise. Then (W1) follows from (E), (a) and the choice of $\delta$, and (W2) from $\pi_{id}+\sum_c y_{ic}=M_i+\delta+1-\ell_i\ge1+\delta$. For the core, suppose $(S,T)$ blocks $\W$. Then $T\setminus\W\ne\emptyset$, since otherwise $u_i(T)\le u_i(\W)$. For $i\in S$ let $a_i=|A_i\cap(T\setminus \W)|$, $b_i=|A_i\cap T\cap \W|$ and $o_i=u_i(\W)$, so that $a_i+b_i\ge o_i+1$. Define $\Phi_i:=a_iM_i+\sum_{c\in A_i\cap T\cap\W}y_{ic}$. Then
+\[
+\sum_{i\in S}\om_i\Phi_i=\sum_{d\in T\setminus\W}\ \sum_{i\in S\cap N_d}\om_iM_i+\sum_{c\in T\cap\W}\ \sum_{i\in S\cap N_c}\om_iy_{ic}
+<|T\setminus\W|\,q+|T\cap\W|\,r\le |T|\,q\le\om(S),
+\]
+where the strict inequality uses~\Star\ and $T\setminus\W\neq\emptyset$, and the next one uses (a). Hence some $i\in S$ has $\Phi_i<1$. For this voter, the winners in $A_i\cap\W\setminus T$ number $o_i-b_i\le a_i-1$, and each receives at most $M_i$ from $i$. Therefore
+\[
+1=\ell_i+\sum_{c\in A_i\cap\W\cap T}y_{ic}+\sum_{c\in A_i\cap\W\setminus T}y_{ic}\le M_i+\sum_{c\in A_i\cap\W\cap T}y_{ic}+(a_i-1)M_i=\Phi_i<1,
+\]
+a contradiction.
+
+(c) Scale the weights to integers and replace a voter of weight $\om_i$ by $\om_i$ unit voters with the same payments; (B), (E), (PS), \Star\ and the quota scale consistently. Put $\rho_i=M_i$. Since $s_i=1-\ell_i\ge 1-M_i\ge 0$, we can choose $0\le p_{ic}\le y_{ic}$ with $\sum_cp_{ic}=1-M_i$. Then (P1) holds; (P2) holds since $p_{ic}\le y_{ic}\le M_i$; (P3) is~\Star; and (P4) holds since $\sum_{N_c}p_{ic}\le r\le q$. By~\cite[Thm.~3.2]{BGP26}, $\W$ is core+. The statement for $q'$ is proved identically, using that~\cite[Thm.~3.2]{BGP26} is stated for all $q'\in(n/(k+1),n/k]$.
+\end{proof}
+
+\subsection{Only high-support candidates matter}
+
+Let $H:=\{c:\sigma(c)\ge q\}$ (high support) and $L:=\C\setminus H$.
+
+\begin{lemma}[Low-support candidates never need to block]\label{lem:low}
+$\W$ is core-stable if and only if no pair $(S,T)$ with $T\subseteq H$ blocks it.
+\end{lemma}
+\begin{proof}
+Let $(S,T)$ block $\W$, and suppose $a\in T\cap L$. If $T=\{a\}$, then $S\subseteq N_a$ gives $\om(S)<q$, which is impossible. Otherwise let $S'=\{i\in S:u_i(T\setminus\{a\})>u_i(\W)\}\supseteq S\setminus N_a$. Then $\om(S')>|T|q-q=(|T|-1)q$, so $(S',T\setminus\{a\})$ blocks $\W$. Repeat until $T\subseteq H$.
+\end{proof}
+
+\begin{lemma}[Reduction]\label{lem:reduction}
+In every price system, \Star\ holds automatically for every loser $d\in L$. In particular, every PS-priceable committee $\W\supseteq H$ is $q$-stably PS-priceable.
+\end{lemma}
+\begin{proof}
+$M_i\le1$ by (B), so $\sum_{N_d}\om_iM_i\le\sigma(d)<q$.
+\end{proof}
+
+\begin{corollary}\label{cor:H1}
+If $|H|\le1$ and at least $k$ candidates are approved, Conjecture~\ref{conj:C} holds. In fact the sequential Phragm\'en committee is $q$-stably PS-priceable.
+\end{corollary}
+\begin{proof}
+Sequential Phragm\'en outputs a PS-priceable committee~\cite[Prop.~2]{PS20}. In outline: at the time $t_k$ of the last election, let each voter's payments be the money it spent and its leftover the money it currently holds. Every winner received exactly $1$, and no loser's supporters hold more than $1$, because otherwise that loser would have been elected earlier. Dividing by $t_k$ gives budget $1$ and price $1/t_k$. The argument carries over verbatim to positive weights. Phragm\'en never elects an unapproved candidate while an approved one is unelected, because unapproved candidates have $t_c=\infty$. Its first election is a candidate of maximum support. If $H=\{h\}$, then $h$ is the unique candidate with maximum support, so $h\in\W$. Now apply Lemma~\ref{lem:reduction}.
+\end{proof}
+
+Thus any counterexample to Conjecture~\ref{conj:C} has $|H|\ge 2$, and in it no PS-priceable committee contains $H$. Such configurations do occur. Take $n=1$, $k=2$ (so $q=1/2$), a group $X$ of weight $0.51$ approving $\{a,b\}$, and a group $Y$ of weight $0.49$ approving $\{d\}$. Then $H=\{a,b\}$. The committee $\{a,b\}$ is not priceable: (B) forces $r\le 0.255$, while $Y$'s leftover is $0.49$. The committee $\{a,d\}$ is $q$-stably PS-priceable, for instance at $r=0.3$ with $X$ paying $r$ for $a$ and $Y$ paying $r$ for $d$; then $\sum_{N_b}\om_iM_i=0.3<q$.
+
+\section{Laminar profiles}\label{sec:laminar}
+
+A profile is \emph{laminar} if the family $\{N_c:c\in\C\}$ is laminar: any two members are disjoint or nested. Examples are nested districts with national, regional and local candidates, where every voter approves exactly the candidates whose district contains them. Party-list profiles (disjoint approval sets, each approving a whole list) are the depth-one case.
+
+\subsection{Forest representation}
+
+Let $\mathcal F$ be the set of \emph{distinct non-empty} sets among $\{N_c\}$. For $X\in\mathcal F$, any two members of $\mathcal F$ that strictly contain $X$ intersect (in $X\ne\emptyset$), so by laminarity they are nested; hence they form a chain. Hence $\mathcal F$, ordered by inclusion, is a rooted forest: the parent $\Par(u)$ of $u$ is the smallest member strictly containing it. We identify a node $u$ with its voter set, write $n(u)=\om(u)>0$, and let $L_u\ge1$ be the number of candidates $c$ with $N_c=u$ (the \emph{clones} at $u$). Let $P(u)$ be the path from the root to $u$ (inclusive). For a voter $i$ the nodes containing $i$ form a chain. If this chain is non-empty, let $v(i)$ be its smallest member. The nodes containing $i$ are then exactly the nodes containing $v(i)$, i.e.\ the nodes of $P(v(i))$, so $i$ approves exactly the candidates at the nodes of $P(v(i))$; conversely, the voters of a node $u$ are exactly those $i$ with $v(i)$ in the subtree of $u$. If no node contains $i$, then $i$ approves nothing, since $N_c$ is a node for every approved $c$. Unapproved candidates ($N_c=\emptyset$) are not in the forest.
+
+Define $D(u):=\sum_{a\in P(u)} L_a/n(a)$ and $D(\Par(u)):=0$ for roots. Note that $D$ is strictly increasing along every root-to-leaf path.
+
+\subsection{MES on laminar profiles: a recursive D'Hondt}
+
+For a price $r>0$ call node $u$ \emph{filled at $r$} if $rD(u)\le 1$. If every strict ancestor of $u$ is filled at $r$, put
+\[
+f_u(r):=\frac{n(u)}{r}-n(u)\,D(\Par(u))\ \ (\ge 0),\qquad s_u(r):=\min\bigl(L_u,\lfloor f_u(r)\rfloor\bigr);
+\]
+otherwise put $s_u(r):=0$. Let $K(r):=\sum_us_u(r)$. Note that $s_u(r)=L_u$ together with all strict ancestors filled is equivalent to $rD(u)\le 1$, so ``filled'' agrees with ``all $L_u$ clones and all ancestors' clones are taken''.
+
+\begin{lemma}[MES computes $s(r)$]\label{lem:MES}
+Run $\mathrm{MES}(r)$ on a laminar profile, with any rule for breaking ties in $\tau$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item at every moment, if nothing strictly below $u$ has been bought, all voters in $u$ have the same budget;
+\item at every moment, if some candidate at node $u$ is unbought, then no candidate at a node strictly below $u$ has been bought;
+\item when a candidate at node $u$ is bought, each voter of $u$ pays exactly $r/n(u)$;
+\item at termination, exactly $s_u(r)$ candidates at node $u$ have been bought, for every $u$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By induction over rounds. Initially all budgets equal $1$. Consider the purchase of a candidate at node $x$, and a node $u$ such that nothing strictly below $u$ is bought after this purchase. If $x\in P(u)$, then $u\subseteq x$: the voters of $u$ had equal budgets before (nothing strictly below $u$ was bought then either), and they all pay the same amount $\min(b,\tau)$. Otherwise $x$ is neither an ancestor of $u$, nor $u$, nor strictly below $u$, so $x\cap u=\emptyset$ by laminarity, and the budgets of $u$ do not change.
+
+(b) Suppose not, and take the first round in which a clone $c'$ at a node $u'\subsetneq u$ is bought while some clone $c$ at $u$ is unbought. Before this round nothing strictly below $u$ has been bought (a purchase there while $c$ is unbought would be an earlier such round), so by (a) all voters of $u$, and hence of $u'$, have a common budget $\beta$. Since $c'$ is affordable, $n(u')\beta\ge r$ and $\tau_{c'}=r/n(u')$. As the weights are positive and $u'\subsetneq u$, $n(u')<n(u)$, so $c$ is affordable too and $\tau_c=r/n(u)<\tau_{c'}$. Hence MES does not buy $c'$ in this round, whatever its tie-breaking rule, a contradiction.
+
+(c) When a candidate at $u$ is bought, it was unbought just before, so by (b) nothing strictly below $u$ was bought, and by (a) all voters of $u$ have a common budget $\beta$. Affordability means $n(u)\beta\ge r$, so $\tau=r/n(u)\le\beta$ and everyone pays $r/n(u)$.
+
+(d) By induction from the roots. If some strict ancestor $a$ of $u$ ends with an unbought clone, then by (b) nothing at $u$ is bought; and by induction $a$ is not filled, so $s_u(r)=0$. Otherwise, by (b) all purchases at strict ancestors precede all purchases at $u$. By induction and (c), the voters of $u$ have common budget $\beta=1-rD(\Par(u))$ when purchases at $u$ begin. Each purchase at $u$ lowers it by $r/n(u)$, and purchases elsewhere do not affect it (by (a), (b) and laminarity). MES stops buying at $u$ exactly when all $L_u$ clones are bought or $n(u)\cdot(\text{budget})<r$. So the number bought is $\min(L_u,\lfloor n(u)\beta/r\rfloor)=s_u(r)$.
+\end{proof}
+
+\begin{lemma}[The size function]\label{lem:K}
+For every node $u$, the function $s_u$ is non-increasing and left-continuous in $r$. It is constant between consecutive points of the finite set
+\[
+\mathcal B:=\Bigl\{\,\frac{n(u)}{h+n(u)D(\Par(u))}\ :\ u\in\mathcal F,\ 1\le h\le L_u\Bigr\}.
+\]
+For every $r_0>0$ we have $s_u(r_0)-s_u(r_0^+)\in\{0,1\}$, where $s_u(r_0^+)$ is the value just to the right of $r_0$. If the drop equals $1$, we call $u$ \emph{tight at $r_0$}. Then all strict ancestors of $u$ are filled at $r_0$, $f_u(r_0)$ is an integer $h$ with $1\le h\le L_u$, and $s_u(r_0)=h$. Moreover $K(r)=\sum_uL_u$ (the number of approved candidates) for all sufficiently small $r$, and $K(r)=0$ for $r>\max\mathcal B$.
+\end{lemma}
+\begin{proof}
+Filledness is monotone: filled at $r$ implies filled at every $r'<r$. Since $f_u$ is strictly decreasing, $s_u$ is non-increasing. Fix $r_0$ and consider three cases.
+(A) Some strict ancestor of $u$ is not filled at $r_0$, i.e.\ $r_0D(a)>1$. This strict inequality persists on a neighbourhood of $r_0$, so $s_u=0$ near $r_0$.
+(B) All strict ancestors are filled and $r_0D(\Par(u))=1$. Then $f_u(r_0)=0$, so $s_u(r_0)=0$, and hence also $s_u(r_0^+)=0$.
+(C) All strict ancestors $a$ satisfy $r_0D(a)<1$. (Since $D$ is strictly increasing along paths, (A), (B), (C) exhaust all cases.) Near $r_0$ the ancestors stay filled, and $s_u=\min(L_u,\lfloor f_u\rfloor)$ with $f_u$ continuous and strictly decreasing. For $r\uparrow r_0$ we have $\lfloor f_u(r)\rfloor=\lfloor f_u(r_0)\rfloor$, which gives left-continuity. For $r\downarrow r_0$, $\lfloor f_u(r)\rfloor$ equals $\lfloor f_u(r_0)\rfloor-1$ if $f_u(r_0)\in\mathbb Z$, and $\lfloor f_u(r_0)\rfloor$ otherwise. Taking the minimum with $L_u$ yields a drop of at most $1$, and a drop of exactly $1$ iff $f_u(r_0)=h\in\mathbb Z$ with $h\le L_u$. In case (C) we have $r_0D(\Par(u))<1$, so $f_u(r_0)>0$ and $h\ge1$; then $s_u(r_0)=h$. The equation $f_u(r)=h$ is equivalent to $r=n(u)/(h+n(u)D(\Par(u)))\in\mathcal B$. Changes of filledness of $u$ itself occur at $r=1/D(u)$, i.e.\ at $f_u=L_u$, which is also in $\mathcal B$. In cases (A) and (B) left-continuity is clear. As $r\to0$ every node is filled. For $r>\max\mathcal B\ge\max_{\text{roots}}n(u)$ we have $f_u(r)<1$ at every node whose ancestors are filled.
+\end{proof}
+
+\subsection{The construction and the main theorem}
+
+\begin{construction}[MES at the critical price, with tie repair]\label{con:H}
+Let the profile be laminar with at least $k$ approved candidates.
+\begin{itemize}[leftmargin=*]
+\item If exactly $k$ candidates are approved, let $\W$ be the set of approved candidates and $r^*:=\min\{\min_u 1/D(u),\ n/(k+1)\}$.
+\item Otherwise set
+\[
+r^*:=\max\{\,b\in\mathcal B:\ K(b)\ge k+1\,\}.
+\]
+The set is non-empty: $K$ is left-continuous and equals the number of approved candidates, which is at least $k+1$, on $(0,\min\mathcal B)$, so $K(\min\mathcal B)\ge k+1$. By Lemma~\ref{lem:K}, $K(r^*)\ge k+1$ and $K(r^{*+})\le k$, and $K(r^*)-K(r^{*+})$ equals the number of nodes tight at $r^*$. (If $K(r^{*+})\ge k+1$, then by left-continuity the next point of $\mathcal B$ would also have $K\ge k+1$; beyond $\max\mathcal B$, $K=0$.) Choose any set $Z$ of $k-K(r^{*+})$ nodes tight at $r^*$; at least one tight node lies outside $Z$. Let $\W$ consist of $s_u(r^{*+})+[u\in Z]$ clones at every node $u$.
+\end{itemize}
+In both cases the \emph{price} is $r^*$, and every voter $i\in u$ pays $y_{ic}:=r^*/n(u)$ to each winner $c$ at node $u$. These are exactly MES's own payments.
+\end{construction}
+
+By Lemma~\ref{lem:MES}, in the second case $\W$ is obtained from $\mathrm{MES}(r^*)$, which has $K(r^*)\ge k+1$ members, by removing one clone at each of the $K(r^*)-k$ tight nodes outside $Z$. Equivalently, $\W$ is $\mathrm{MES}(r)$ for $r$ slightly above $r^*$, plus one clone at each node of $Z$. In the generic case (a single tight node), $Z=\emptyset$ and $\W=\mathrm{MES}(r)$ for every $r$ in the first interval to the right of $r^*$; the price $r^*$ is the infimum of the prices at which MES elects exactly $k$. In all cases, $s^\W_u\le s_u(r^*)$ for every node, where $s^\W_u$ denotes the number of clones of $u$ in $\W$. Construction~\ref{con:H} is related to a common way of completing MES, which raises the voters' budget (equivalently, lowers the price) until $k$ candidates are elected and so stops at the highest price at which $k$ are elected; Construction~\ref{con:H} uses the lowest such price, and Remark~\ref{rem:lowest} shows that on laminar profiles every such price below $q$ works.
+
+\begin{theorem}\label{thm:H}
+Let the profile be laminar with positive weights and at least $k$ approved candidates. Let $\W$, $r^*$ and $y$ be as in Construction~\ref{con:H}. Then $|\W|=k$ and $(r^*,y)$ is a price system for $\W$ such that, for every $d\in\C\setminus\W$,
+\begin{equation}\label{eq:main}
+\sum_{i\in N_d}\om_iM_i\ \le\ r^*\ \le\ \frac{n}{k+1}\ <\ q .
+\end{equation}
+Consequently $\W$ is $q$-stably PS-priceable. Hence it is core-stable, satisfies EJR, and is PS-priceable and weakly priceable, and the price system is stable (Definition~\ref{def:stable}). For rational weights, $\W$ is stable-priceable in the sense of~\cite{PPSS21} (in the replicated unweighted profile, where it is feasible), and it satisfies core+ at \emph{every} quota $q'\in(n/(k+1),n/k]$.
+\end{theorem}
+
+\begin{proof}
+The case of exactly $k$ approved candidates is immediate. Each voter spends $r^*D(v(i))\le1$, each winner collects $r^*$, and every loser is unapproved, so (PS) and~\eqref{eq:main} are vacuous. Now assume more than $k$ approved candidates. Then $|\W|=K(r^{*+})+|Z|=k$. Since tight nodes have $s_u(r^*)=s_u(r^{*+})+1$, we have $s^\W_u\le s_u(r^*)\le L_u$.
+
+\emph{Step 1: spending in $\mathrm{MES}(r^*)$ is at most $1$ per voter.} Let $i$ be a voter with $v(i)=v$ and path $P(v)=(b_1,\dots,b_t)$. If all $b_j$ are filled at $r^*$, $i$ spends $\sum_jL_{b_j}r^*/n(b_j)=r^*D(v)\le1$. Otherwise let $b_s$ be the first unfilled node on the path. Then $i$ spends $r^*D(\Par(b_s))$ on $b_1,\dots,b_{s-1}$. On $b_s$ it spends $s_{b_s}(r^*)\,r^*/n(b_s)\le f_{b_s}(r^*)\,r^*/n(b_s)=1-r^*D(\Par(b_s))$, and on later nodes nothing (case (A)). The total is at most $1$.
+
+\emph{Step 2: $r^*\le n/(k+1)$.} Summing Step~1 over voters, $K(r^*)\,r^*=\sum_us_u(r^*)\sum_{i\in u}\om_i\,r^*/n(u)\le n$. Since $K(r^*)\ge k+1$, we get $r^*\le n/(k+1)<n/k=q$.
+
+\emph{Step 3: (B) and (E).} (B) follows from Step~1 because $s^\W_u\le s_u(r^*)$. (E): a winner at $u$ collects $\sum_{i\in u}\om_i r^*/n(u)=r^*$.
+
+\emph{Step 4: the structure around a loser.} Let $d\notin\W$ be approved and sit at node $u$. Then $u$ has fewer than $L_u$ clones in $\W$. Let $a$ be the \emph{topmost} node on $P(u)$ with $s^\W_a<L_a$. Every strict ancestor $b$ of $a$ has $s^\W_b=L_b$, hence $s_b(r^*)=L_b$. Going down from the root, this shows that all strict ancestors of $a$ are filled at $r^*$. We claim that $\W$ contains no candidate strictly below $a$. If $a$ is not filled at $r^*$, every strict descendant $b$ of $a$ is in case (A), so $s^\W_b\le s_b(r^*)=0$. If $a$ is filled at $r^*$, then $s_a(r^*)=L_a>s^\W_a$. This forces $a$ to be tight and $a\notin Z$, and by Lemma~\ref{lem:K} $f_a(r^*)=L_a$, i.e.\ $r^*D(a)=1$. The children of $a$ are then in case (B) and all deeper nodes in case (A), so again $s_b(r^*)=0$ below $a$.
+
+Consequently every voter $i\in a$ (in particular every $i\in N_d=u\subseteq a$) has the same payments: $r^*/n(b)$ to each winner at each $b\in P(a)$, and nothing else. All have the same leftover
+\[
+\lambda=\beta-s^\W_a\,\frac{r^*}{n(a)},\qquad \beta:=1-r^*D(\Par(a)),\qquad x:=\frac{n(a)\beta}{r^*}=f_a(r^*).
+\]
+
+\emph{Step 5: (PS).} There are three cases.
+(i) $a$ is not tight. Then $a\notin Z$ and $s^\W_a=s_a(r^*)<L_a$, so $s^\W_a=\lfloor x\rfloor$ and $n(a)\lambda=r^*(x-\lfloor x\rfloor)<r^*$.
+(ii) $a$ is tight and $a\notin Z$. Then $x$ is an integer, $s_a(r^*)=x$, $s^\W_a=x-1$, and $n(a)\lambda=r^*$.
+(iii) $a\in Z$. Then $s^\W_a=s_a(r^*)=x$ and $\lambda=0$.
+In all cases $\sum_{i\in N_d}\om_i\ell_i=n(u)\lambda\le n(a)\lambda\le r^*$.
+
+\emph{Step 6: \eqref{eq:main}.} For $i\in u$, every payment of $i$ is $r^*/n(b)$ for some $b\in P(a)$, and $r^*/n(b)\le r^*/n(a)$ because $b\supseteq a$. Hence $M_i\le\max(\lambda,r^*/n(a))$, and
+\[
+\sum_{i\in N_d}\om_iM_i\le n(u)\max\Bigl(\lambda,\frac{r^*}{n(a)}\Bigr)\le\max\bigl(n(a)\lambda,\ r^*\bigr)\le r^*,
+\]
+using $n(u)\le n(a)$ and Step~5. Together with Step~2 this proves~\eqref{eq:main}; unapproved losers have $N_d=\emptyset$.
+
+\emph{Consequences.} \eqref{eq:main} gives~\Star, so Lemma~\ref{lem:C} applies. It applies at every quota $q'\in(n/(k+1),n/k]$, because $r^*\le n/(k+1)<q'$. The inequality $\sum_{N_d}\om_iM_i\le r^*$ is stability in the sense of Definition~\ref{def:stable}. For rational weights, scale the weights to integers and replicate the voters as in the proof of Lemma~\ref{lem:C}(c): the copies make the same payments, the price scales with the weights, and the inequality becomes inequality~(3) of~\cite{PPSS21}, while (B), (E) and the absence of payments to losers are their conditions (C1)--(C4); $\W$ has $k$ members. EJR follows from the core.
+\end{proof}
+
+\begin{remark}[Zero weights]\label{rem:zero}
+The model requires $\om_i>0$. A profile with some voters of weight $0$ can be handled by deleting them first, with ``laminar'' and ``approved'' taken with respect to the voters of positive weight. Voters of weight $0$ contribute nothing to the sums in (B), (E), (PS), \Star\ and~\eqref{eq:main} (give them no payments), and they cannot help a pair $(S,T)$ to block, since removing them from $S$ keeps $\om(S)$ and the strict preference of the remaining members (and $S$ cannot consist of such voters only: then $\om(S)=0$ would force $T=\emptyset$, which nobody strictly prefers). So the conclusions of Theorem~\ref{thm:H} other than core+ hold for the original profile.
+\end{remark}
+
+\begin{corollary}[Party lists: D'Hondt at the lowest Jefferson price]\label{cor:party}
+Let parties $j=1,\dots,P$ with weights $n_j>0$ have disjoint lists of lengths $L_j$ with $\sum_jL_j>k$; voters approve their party's list, and abstainers are allowed. Let $(s_j)$ be any D'Hondt allocation with caps, i.e.\ the $k$ largest quotients $n_j/h$ ($1\le h\le L_j$), with ties broken arbitrarily. Let $\pi_{\rm lo}:=\max\{n_j/(s_j+1):s_j<L_j\}$, the largest quotient that was not selected. Then the price $\pi_{\rm lo}$ with equal payments $\pi_{\rm lo}/n_j$ is a price system satisfying~\eqref{eq:main}. Hence the D'Hondt committee is core-stable and PS-priceable, and, if the weights $n_j$ are rational, core+ at every quota in $(n/(k+1),n/k]$.
+\end{corollary}
+\begin{proof}
+For a forest of isolated roots, $D(\Par(u))=0$ and $s_j(r)=\min(L_j,\lfloor n_j/r\rfloor)$. Thus $K(r)$ is the number of quotients $n_j/h\ge r$, so $r^*$ is the $(k+1)$-st largest quotient. Each party has at most one quotient equal to $r^*$, and the tight parties are exactly those that have one. A D'Hondt allocation takes all quotients $>r^*$ (there are $K(r^{*+})\le k$ of them) plus $k-K(r^{*+})$ quotients equal to $r^*$ from distinct parties. This is a choice of $Z$ in Construction~\ref{con:H}. Since at least one quotient equal to $r^*$ is left out and all unselected quotients are at most $r^*$, we get $\pi_{\rm lo}=r^*$. Apply Theorem~\ref{thm:H}.
+\end{proof}
+
+On party-list profiles the priceable committees are exactly the D'Hondt committees~\cite[Thm.~3]{PS20}, and for lists of length at least $k$ (party-approval profiles) core-stable committees are known to exist~\cite{BGPSW,GY26}. The new content of Corollary~\ref{cor:party} is the joint certificate~\eqref{eq:main} for D'Hondt at the lowest Jefferson price, including capped lists.
+
+\begin{remark}[Why the lowest price]\label{rem:lowest}
+Two parties of weight $n/2$ with lists of length at least $2$ and $k=2$ illustrate the point. At the \emph{highest} Jefferson price $r=n/2=q$, each party buys one seat and is left with $0$, and $\sum_{N_d}\om_iM_i=n/2=q$, so~\Star\ fails (with equality). At $r^*=n/4$ the leftover is $n/4$ per party and $\sum_{N_d}\om_iM_i=n/4<q$. More generally, Steps~3--6 of the proof only use that $\W=\mathrm{MES}(r)$ for a price $r$ at which $K(r)=k$: then the topmost deficient node $a$ of Step~4 cannot be filled (if it were, $s_a(r)=L_a>s^\W_a$), so $s^\W_a=\lfloor x\rfloor$ and $n(a)\lambda=r(x-\lfloor x\rfloor)<r$ whatever the tightness at $r$, which is case~(i) of Step~5. Therefore MES with its own payments satisfies~\Star\ at \emph{every} price $r<q$ at which $K(r)=k$. The critical price $r^*$ is needed only to guarantee $r<q$ (Step~2) and to handle prices at which $K$ jumps by more than one (the set $Z$). Laminarity is needed here: in the example of Section~\ref{sec:sep}, MES elects exactly $k$ candidates at prices below $q$, and the committee admits no payments at all that satisfy~\Star.
+\end{remark}
+
+\begin{remark}[Stable priceability]\label{rem:stable}
+Feasible stable-priceable committees need not exist in general~\cite[Thm.~2]{PPSS21}. By Theorem~\ref{thm:H}, they exist on every laminar unweighted profile with at least $k$ approved candidates. So an election without a feasible stable-priceable committee either is not laminar or has fewer than $k$ approved candidates.
+\end{remark}
+
+\section{Beyond laminar profiles: high-laminar profiles}\label{sec:beyond}
+
+By Lemma~\ref{lem:reduction}, \Star\ has to be checked only for high-support losers. This suggests requiring laminarity only of $\{N_c:c\in H\}$.
+
+\paragraph{Two-phase MES at price $r$.} Phase~1 runs $\mathrm{MES}(r)$ restricted to the candidates in $H$ (any tie-breaking rule, by Lemma~\ref{lem:MES} applied to the forest of $\{N_c:c\in H\}$). Phase~2 runs $\mathrm{MES}(r)$ on the candidates in $L$, starting from the residual budgets of Phase~1. (Any Phase-2 procedure suffices that pays each bought candidate exactly $r$, never takes more than a voter's current budget, and stops only when every unbought low candidate $d$ has $\sum_{N_d}\om_ib_i<r$.)
+
+\begin{lemma}\label{lem:T}
+Suppose $\{N_c:c\in H\}$ is laminar and that, for some price $r<q$, the two-phase rule buys exactly $k$ candidates. Then its own payments form a $q$-stable PS price system for the resulting committee. In particular the committee is core-stable and PS-priceable (and core+ for rational weights).
+\end{lemma}
+\begin{proof}
+(B) and (E) hold by construction. (PS) for a low loser holds by the termination of Phase~2. For a high loser $d$ at node $u$ of the $H$-forest, the termination of Phase~1 gives $\sum_{N_d}\om_ib_i<r$, and Phase~2 only lowers budgets. By Lemma~\ref{lem:reduction}, \Star\ needs checking only for high losers. Lemma~\ref{lem:MES}(a)--(c), applied to the profile restricted to $H$, shows the following. All voters of $N_d=u$ have the same Phase-1 history, namely a payment $r/n(b)\le r/n(u)$ for every bought clone at $b\in P(u)$. They also have a common Phase-1 residual budget $\beta$ with $n(u)\beta<r$. Every Phase-2 payment of such a voter, and the voter's final leftover, is at most $\beta$. Hence $M_i\le\max(\beta,r/n(u))$ and $\sum_{N_d}\om_iM_i\le\max(n(u)\beta,r)\le r<q$. Lemma~\ref{lem:C} finishes the proof.
+\end{proof}
+
+Thus, on high-laminar profiles, Conjecture~\ref{conj:C} reduces to an \emph{exact-size statement}: the two-phase rule buys exactly $k$ candidates at some price $r<q$ (with a tie repair as in Construction~\ref{con:H}). Phase~1 is monotone in $r$ (Lemma~\ref{lem:K}); only Phase~2 can behave non-monotonically. We have not proved the exact-size statement; Section~\ref{sec:emp} reports our tests. High-laminar profiles include all profiles with $|H|=2$ and $N_a,N_b$ nested or disjoint, and all laminar profiles with arbitrary low-support candidates added.
+
+For $|H|=2$ with crossing supports, the argument of Lemma~\ref{lem:T} breaks down. Supporters of a high loser $b$ that lie in $N_b\setminus N_a$ and in $N_b\cap N_a$ have different Phase-1 histories, and we do not know how to bound $\sum_{N_b}\om_iM_i$ by $q$ in this case.
+
+\section{Two examples}\label{sec:neg}
+
+\subsection{Sequential Phragm\'en is not a general witness}
+
+Brill, Freeman, Janson and Lackner~\cite[Ex.~6.9]{BFJL24} give a profile on which sequential Phragm\'en violates EJR. Since core stability implies EJR, Lemma~\ref{lem:C} shows that the Phragm\'en committee is then not $q$-stably PS-priceable. On the same profile another committee satisfies our condition.
+
+\begin{proposition}\label{prop:bfjl}
+Consider the profile of~\cite[Ex.~6.9]{BFJL24}: candidates $a,b,c_1,\dots,c_{12}$, $k=12$, and $24$ unweighted voters, $2$ approving $\{a,b,c_1\}$, $6$ approving $\{c_1,\dots,c_{12}\}$, $2$ approving $\{a,b,c_2\}$, $5$ approving $\{c_2,\dots,c_{12}\}$ and $9$ approving $\{c_3,\dots,c_{12}\}$; so $q=2$. Sequential Phragm\'en elects $\{c_1,\dots,c_{12}\}$, which violates EJR and is therefore not $q$-stably PS-priceable. The committee $\W'=\{a,c_2,\dots,c_{12}\}$ is $q$-stably PS-priceable at price $5/3$, and it is stable-priceable in the sense of~\cite{PPSS21}.
+\end{proposition}
+\begin{proof}
+The Phragm\'en committee and the EJR violation are from~\cite[Ex.~6.9]{BFJL24}: the four voters approving $\{a,b,c_1\}$ or $\{a,b,c_2\}$ have weight $4=2q$ and approve $\{a,b\}$ jointly, but each has exactly one winner. (Our exact recomputation, Section~\ref{sec:how}, finds that at every step the minimal time is attained only by clones of the elected candidate, so the outcome does not depend on tie-breaking up to renaming of clones.)
+
+For $\W'$ take $r=5/3$ and the following payments per voter. The voters approving $\{a,b,c_1\}$ pay $1/2$ to $a$. The voters approving $\{a,b,c_2\}$ pay $1/3$ to $a$ and $1/3$ to $c_2$. The voters approving $\{c_1,\dots,c_{12}\}$ and those approving $\{c_2,\dots,c_{12}\}$ pay $1/11$ to each of $c_2,\dots,c_{12}$. The voters approving $\{c_3,\dots,c_{12}\}$ pay $2/27$ to each of $c_3,\dots,c_{12}$. Then (B) holds, with spending $1/2$, $2/3$, $1$, $1$ and $20/27$ for the five groups. (E): $a$ collects $2\cdot\frac12+2\cdot\frac13=\frac53$; $c_2$ collects $\frac{6}{11}+\frac{5}{11}+\frac23=\frac53$; each $c_j$ with $j\ge3$ collects $\frac{11}{11}+9\cdot\frac{2}{27}=\frac53$. The losers are $b$ and $c_1$. The supporters of $b$ have leftovers $1/2$ (two voters) and $1/3$ (two voters), and these are also their values $M_i$, so $\sum_{N_b}\ell_i=\sum_{N_b}M_i=\frac53\le r$. The supporters of $c_1$ have leftovers $1/2$ (two voters) and $0$ (six voters) and values $M_i=1/2$ and $1/11$, so $\sum_{N_{c_1}}\ell_i=1\le r$ and $\sum_{N_{c_1}}M_i=1+\frac{6}{11}=\frac{17}{11}\le r$. Hence (PS) holds, the price system is stable, and~\Star\ holds because $r<q=2$. The committee has $k$ members.
+\end{proof}
+
+An exact linear program over all $91$ committees of size $12$ finds that exactly $5$ of them are $q$-stably PS-priceable. The structure of the profile, a cohesive group split into subgroups each of which also approves a private candidate shared with an outside group, is the mechanism by which Phragm\'en's committee fails EJR; Proposition~\ref{prop:bfjl} shows that it does not defeat Conjecture~\ref{conj:C}.
+
+\subsection{\texorpdfstring{$q$}{q}-stability is strictly stronger than ``core and priceable''}\label{sec:sep}
+
+\begin{example}\label{ex:sep}
+Take candidates $a,b,c,d,x$ ($m=5$), $k=4$, and $6$ unweighted voters: one voter approves $\{x\}$, three voters approve $\{a,b,c,d,x\}$, and two voters approve $\{a,b,c,d\}$. Here $n=6$ and $q=3/2$. Let $\W=\{a,b,c,d\}$, so the only loser is $x$, with $|N_x|=4$.
+\end{example}
+
+\begin{proposition}\label{prop:sep}
+In Example~\ref{ex:sep}, $\W$ is core-stable and PS-priceable, and for every price $r\in(20/17,5/4]$ (all below $q$) $\mathrm{MES}(r)$ elects exactly $\W$. But $\W$ is not $q$-stably PS-priceable.
+\end{proposition}
+\begin{proof}
+\emph{Core.} The five voters approving $\{a,b,c,d,x\}$ or $\{a,b,c,d\}$ have $4$ winners each and approve at most $5$ candidates, so to gain they need $T\supseteq\{a,b,c,d,x\}$, and then $|T|q\ge 15/2>6=n$. Hence a blocking $S$ consists only of the voter approving $\{x\}$, but its weight $1$ is below $q\le|T|q$. No blocking pair exists.
+
+\emph{Priceable.} At price $r=5/4$ each of the five voters approving $a,b,c,d$ pays $1/4$ to each of them. Each winner collects $5\cdot\frac14=\frac54$, these voters spend $1$, and the supporters of $x$ hold $1\le r$ (the leftover of the voter approving $\{x\}$). The price $5/4$ is the largest possible, since by (E) and (B) $4r$ is at most the spending of these five voters.
+
+\emph{MES.} In $\mathrm{MES}(r)$ the candidates $a,b,c,d$ have equal-share level $r/5$ as long as they are affordable, while $x$ always has level at least $r/4$. So $a,b,c,d$ are bought first, the fourth one as long as $5(1-\frac{3r}{5})\ge r$, i.e.\ $r\le 5/4$. Then the supporters of $x$ hold $1+3(1-\frac{4r}{5})$, which is less than $r$ iff $r>20/17$. So for $r\in(20/17,5/4]$ MES elects exactly $\W$, with the payments above at $r=5/4$.
+
+\emph{Not $q$-stable.} In any price system, a voter with $t$ approved winners has $\ell_i+\sum_c y_{ic}=1$, a sum of $t+1$ terms, so $M_i\ge 1/(t+1)$. The voter approving $\{x\}$ has $t=0$, and the three voters approving $\{a,b,c,d,x\}$ have $t=4$. Hence
+\[
+\sum_{i\in N_x}M_i\ \ge\ 1+\tfrac35=\tfrac85>\tfrac32=q,
+\]
+whatever the price, and~\Star\ fails.
+\end{proof}
+
+The exact minimum of $\sum_{N_x}M_i$ over all price systems for $\W$ is $17/10$: (PS) for $x$ forces $r\ge 1+\sum\ell_i$ over the three voters approving $\{a,b,c,d,x\}$, while by (E) and (B) $4r$ is at most their spending plus $2$; so they spend at least $14/5$ in total, their largest payments (each at least a quarter of the voter's spending) sum to at least $7/10$, and $\sum_{N_x}M_i\ge 1+\frac{7}{10}$. An exact linear program confirms that the value $17/10$ is attained. Slightly above $5/4$ MES elects $x$ together with three of $a,b,c,d$ (which three depends on the tie-breaking); each such committee, for instance $\{a,b,c,x\}$, is $q$-stably PS-priceable (exact linear program: best margin $q-\sum_{N_d}\om_iM_i=2/5$), so Conjecture~\ref{conj:C} holds on this profile. The supporter sets $N_x$ and $N_a$ cross, so the profile is not laminar. Consequently, Lemma~\ref{lem:C} cannot be used to certify ``core and priceable'' for a committee fixed in advance, and not even for every committee that MES elects at an exact-$k$ price below $q$: any proof of Conjecture~\ref{conj:C} must \emph{choose} the committee. In line with this, the harmonic-entropy committee of~\cite{BGP26} can fail priceability~\cite[App.~D]{BGP26}, so no re-pricing of that committee can work either.
+
+\section{Computational evidence and open problems}\label{sec:emp}
+
+\paragraph{Method.} For a fixed committee, $q$-stable PS priceability is a linear feasibility problem in $(r,y,M)$: we maximize a margin $\varepsilon$ in $\sum_{N_d}\om_iM_i+\varepsilon\le q$. By convexity of $\max$, equal payments within a voter type are without loss of generality. Floating-point LPs (HiGHS) were used for search; a committee passed by the floating-point LP was not re-checked exactly. Every apparent failure of the floating-point LP was re-solved with an exact rational simplex (with the floating-point weights taken at their exact binary values), and every exact certificate so obtained was verified by a separate exact routine. The laminar checks below are exact throughout. All counts are from the saved outputs of the programs described in Section~\ref{sec:how}. The searches are \emph{evidence}, not proofs.
+
+\begin{itemize}[leftmargin=*]
+\item \emph{Conjecture~\ref{conj:C} (best committee).} In three runs of $60{,}000$ random weighted profiles each ($180{,}000$ profiles; $m=4$--$8$, up to $8$ voter types, Dirichlet weights, $k=2$--$5$), the floating-point LP found a committee with positive margin for every profile but $11$. Each of these $11$ profiles has a voter type of weight below $10^{-9}$, and for each the exact LP finds a committee with a certified positive margin. No real failure was found.
+\item \emph{Phragm\'en's committee and MES at an exact-$k$ price, with LP-optimized payments.} On $50{,}000$ random profiles with $k=2$--$8$ and every weight at least $10^{-3}$ ($10{,}378$, $9{,}622$, $6{,}980$, $6{,}600$, $9{,}838$, $3{,}357$ and $3{,}225$ profiles for $k=2,\dots,8$), Phragm\'en's committee passed in every case (floating-point LP, with exact re-solution of apparent failures), and it never violated EJR (floating-point check). Random profiles essentially never exhibit Phragm\'en's EJR failures, so this does not bear on larger $k$ (Proposition~\ref{prop:bfjl}). MES at the largest and at the smallest price of the grid $\{qi/400\}$ at which it elects exactly $k$ candidates ($49{,}909$ committees each) gave committees that are not $q$-stably PS-priceable, for any payments, in $4$ and $13$ cases respectively (confirmed by the exact LP), already at $k=3$ and none at $k=2$; in each of these $17$ cases ($15$ distinct committees, since on two profiles both prices give the same committee) the committee is core-stable (exact check).
+\item \emph{Laminar profiles (Theorem~\ref{thm:H}).} Two separately written exact checkers were run. The first, on $16{,}549$ random laminar profiles (forests with up to $8$ nodes, $1$--$3$ clones per node, abstainers, integer, small and rational weights, $1\le k\le$ the number of approved candidates), certified~\eqref{eq:main} in every case; $1{,}474$ profiles had at least two tight nodes at $r^*$; it confirmed $s(r^*)$ against a direct exact MES run on all $13{,}622$ profiles with more than $k$ approved candidates, and core stability by enumeration on $9{,}425$ profiles. The second takes every rooted forest on $3$ nodes with $1$--$3$ clones per node and own voter weights in $\{\text{none},1,2,3\}$ ($101{,}736$ pairs of profile and $k$, $113{,}316$ constructions over all choices of $Z$), every rooted forest on $4$ nodes with $1$--$2$ clones and own weights in $\{\text{none},1,2\}$ ($285{,}120$ pairs, $338{,}716$ constructions), and $11{,}200$ random profiles ($11{,}605$ constructions), each with abstainers and every $k$; it found no failure of (B), (E), (PS) or~\eqref{eq:main}, of the agreement with direct MES runs with random tie-breaking, of core stability, or of the core at every quota in $(n/(k+1),n/k]$. Corollary~\ref{cor:party} was checked exactly on $16{,}667$ random party-list profiles, $15{,}709$ of them with an unfilled list.
+\item \emph{High-laminar profiles (Lemma~\ref{lem:T}).} In two floating-point runs on $1{,}408$ high-laminar profiles (laminar high part, $1$--$5$ extra candidates approved at random), every profile had a price $r<q$ on the grid $\{qi/2000\}$ at which the two-phase rule elects exactly $k$, and~\Star\ held there with its own payments. In an exact run on $519$ profiles with rational weights, all $57{,}834$ pairs of a profile and a grid price $r<q$ (step $q/400$) at which exactly $k$ are elected were certified; in $50$ of the $519$ profiles the grid contained no exact-$k$ price, which is inconclusive rather than a counterexample.
+\item \emph{MES's own payments.} Without laminarity, MES's own payments can violate~\Star\ even at the lowest exact-$k$ price. With voter types $\{2,3,4,6\}$, $\{0,2,4,6\}$, $\{0,3,5,6\}$ of weights $0.3768$, $0.3212$, $0.3019$ and $k=3$, MES at the smallest exact-$3$ price on a grid of step $n/4000$ ($r=1969803/8000000<q$) elects $\{2,4,6\}$, and its own payments give $\sum_{N_3}\om_iM_i\approx1.08\,q$ (exact computation).
+\item \emph{Approval-laminar profiles} (approval sets laminar, the dual class). On $2{,}000$ random profiles of this kind, the floating-point LP passed Phragm\'en's committee in every case, while MES's own payments at the lowest exact-$k$ price of the grid $\{qi/2000\}$ violated~\Star\ on $45$ of them ($211$ at some exact-$k$ grid price; floating point, not re-checked exactly); the MES committee at the lowest exact-$k$ grid price was core-stable in every case (floating-point check).
+\end{itemize}
+
+\paragraph{Why the core+ potential argument does not transfer.} The existence proof of~\cite{BGP26} maximizes a harmonic-entropy potential over systems satisfying (P1), (P2), (P4). Its add step applies a Robin-Hood operator to the supporters of a candidate. That operator also lowers payments to \emph{other} winners, which is harmless under (P4) ($\le q$) but destroys the uniform price required by (E). A proof of Conjecture~\ref{conj:C} along these lines would need an add step that re-routes money along alternating paths (supporter $\to$ winner $\to$ another supporter $\to\dots\to$ leftover), which preserves (E). Its cost would have to be charged against the slack between $n/(k+1)$ and the price. Matroid-exchange arguments at a fixed price are also unavailable. Call $X$ \emph{affordable at price $1$} if $|Y|\le\om(\bigcup_{c\in Y}N_c)$ for all $Y\subseteq X$. This family is not a matroid. For four voters of weight $1/2$ approving $\{x,a\},\{x,c\},\{a\},\{c\}$, the set $\{x\}$ is a maximal affordable set (adding $a$ or $c$ needs $2>3/2$), while $\{a,c\}$ is affordable.
+
+\paragraph{Open problems.}
+\begin{enumerate}[leftmargin=*]
+\item \emph{Conjecture~\ref{conj:C}} in general, and the original question of~\cite{BTCGHX25} for Peters--Skowron priceability. For party-approval profiles the question (core-stable and priceable) is settled by~\cite{GY26}. A counterexample to Conjecture~\ref{conj:C} must have $|H|\ge2$ with no priceable committee containing $H$ (Corollary~\ref{cor:H1}).
+\item \emph{Exact size for two-phase MES.} Prove that the two-phase rule elects exactly $k$ candidates at some price $r<q$, possibly after a tie repair. By Lemma~\ref{lem:T} this would extend Theorem~\ref{thm:H} to all profiles whose high-support candidates are laminar.
+\item \emph{$k=2$.} By Corollary~\ref{cor:H1} only $|H|\ge2$ matters. Phragm\'en's own payments do not suffice: for a single voter type approving three candidates and $k=2$ they give $\sum_{N_d}\om_iM_i=q$ for the loser $d$, whereas paying $1/3$ to each winner gives $2q/3$; so a proof needs payments chosen for the purpose.
+\item \emph{Approval-laminar profiles} and \emph{$|H|=2$ with crossing supports}.
+\item Is Phragm\'en's committee $q$-stably PS-priceable for all $k\le k_0$, for some $k_0\ge3$? The profile of~\cite[Ex.~6.9]{BFJL24} (Proposition~\ref{prop:bfjl}) shows that $k_0\le11$ if it exists.
+\end{enumerate}
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this note was carried out by the author with the use of two AI systems, Astra~6.2 (OpenAI) and Claude Fable~5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the condition, the results, the examples and the first version of the text and programs were obtained mainly with Astra~6.2; Claude Fable~5.2 carried out the independent checks of the proofs, reran the programs, searched for earlier work and made the corrections that came out of the checks (credits to earlier work, hypotheses added to several statements, a smaller separating example, the known profile of Brill, Freeman, Janson and Lackner in place of a larger example, corrected theorem numbers, and an account of the computations limited to what the saved outputs support). The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable~5.2, which checked the arguments in separate readings and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Proposition~\ref{prop:weak}, Lemma~\ref{lem:C}, Lemmas~\ref{lem:low} and~\ref{lem:reduction}, Corollary~\ref{cor:H1} and the example after it, Lemmas~\ref{lem:MES} and~\ref{lem:K}, Theorem~\ref{thm:H}, Remark~\ref{rem:zero}, Corollary~\ref{cor:party}, Remarks~\ref{rem:lowest} and~\ref{rem:stable}, Lemma~\ref{lem:T}, Propositions~\ref{prop:bfjl} and~\ref{prop:sep}, and the example on matroids in Section~\ref{sec:emp} are proved in the text; the proofs contain no computer-assisted step. Computed exactly: the number of $q$-stably PS-priceable committees on the profile of Proposition~\ref{prop:bfjl} and the absence of ties between non-clones in Phragm\'en's run on it, the value $17/10$ (also derived by hand) and the margin $2/5$ after Proposition~\ref{prop:sep}, the $k=3$ example of Section~\ref{sec:emp}, and the counts of the exact laminar, high-laminar and party-list checks there. Computed in floating point: the other counts of Section~\ref{sec:emp}; apparent failures of the floating-point LP were re-solved exactly, while the EJR checks and the counts on approval-laminar profiles are floating point only. Quoted and not proved here: the characterization of core+ by payments~\cite[Thm.~3.2]{BGP26}, on which Lemma~\ref{lem:C}(c), the core+ parts of Theorem~\ref{thm:H}, Corollary~\ref{cor:party} and Lemma~\ref{lem:T} and the first sentence of Proposition~\ref{prop:weak} rest, and the existence of core+ committees~\cite{BGP26}, on which the second sentence of Proposition~\ref{prop:weak} rests; the equivalence of~(S5) with inequality~(3)~\cite[Thm.~1]{PPSS21}, on which the statements that the committee of Theorem~\ref{thm:H} and the committee $\W'$ of Proposition~\ref{prop:bfjl} are stable-priceable in their sense rest (core stability is proved here directly); the outcome of sequential Phragm\'en and the EJR violation on the profile of~\cite[Ex.~6.9]{BFJL24} (recomputed exactly); and the results cited for credit or comparison (\cite{PS20,PPSS21,PiSk22,GY26,BGPSW,BTCGHX25}). Open: Conjecture~\ref{conj:C}, the exact-size statement for the two-phase rule, and the questions listed at the end of Section~\ref{sec:emp}. The first version of the text was checked in two separate AI-assisted readings, one of the proofs and one of the earlier work, the examples, the programs and the wording. Neither found a false step in a proof. They found that three statements outside the proofs claimed more than the proofs give (core+ for irrational weights, existence statements without the hypothesis that at least $k$ candidates are approved, and a summary of Lemma~\ref{lem:T} without the hypothesis $r<q$, which was false as worded); that the existence of core-stable committees on laminar profiles, core stability with priceability on party-approval profiles, and the party-list facts were known and not credited; that an example with $k=16$ added nothing to the known profile of~\cite{BFJL24}; and that several counts in the account of the computations did not match the saved outputs or had no saved output. All of this is corrected: the hypotheses are stated, the credits added, the example replaced by Proposition~\ref{prop:bfjl}, a smaller example (Example~\ref{ex:sep}) put in place of one with $100$ voters, and Section~\ref{sec:emp} reports only counts from programs rerun for this version. Theorem numbers of~\cite{PPSS21} were checked against its AAAI version and corrected.
+
+\textbf{Earlier work:} The core and EJR are due to Aziz, Brill, Conitzer, Elkind, Freeman and Walsh~\cite{ABCEFW17}, priceability and laminar instances to Peters and Skowron~\cite{PS20}, weak priceability to Munagala, Shen and Wang~\cite{MSW22} (in the form of Berker et al.~\cite{BTCGHX25}, who asked the question treated here), stable priceability to Peters, Pierczy\'nski, Shah and Skowron~\cite{PPSS21}, core+ and its characterization by payments to Becker, Greger and Peters~\cite{BGP26}, and frugal Lindahl priceability to G\"olz and Yaghoubizade~\cite{GY26}. The weak half of the question follows from~\cite{BGP26} and~\cite{BTCGHX25} (Section~\ref{sec:weak}). Core-stable committees on laminar profiles exist for rational weights by the result of Pierczy\'nski and Skowron on voter-interval profiles~\cite{PiSk22}; on party-approval profiles core-stable committees exist by~\cite{BGPSW}, and committees that are core-stable and priceable by~\cite{GY26}; on party-list profiles the priceable committees are the D'Hondt committees~\cite[Thm.~3]{PS20}. The profile of Proposition~\ref{prop:bfjl} and the failure of EJR on it are due to Brill, Freeman, Janson and Lackner~\cite{BFJL24}. What the note adds is $q$-stable PS priceability with Lemma~\ref{lem:C}; the joint statement of Theorem~\ref{thm:H} (core stability, priceability, stable priceability and $q$-stable priceability for arbitrary positive weights, core+ for rational weights) on laminar profiles, including capped clone sets; the joint certificate for D'Hondt in Corollary~\ref{cor:party}; the reduction to high-support candidates (Lemmas~\ref{lem:low} and~\ref{lem:reduction}); the conditional extension (Lemma~\ref{lem:T}); the certificate of Proposition~\ref{prop:bfjl}; and the separating example (Proposition~\ref{prop:sep}). The works \cite{BGP26}, \cite{BTCGHX25} and~\cite{GY26} were read in their arXiv versions in the parts cited, \cite{PS20} in version~3 on arXiv, \cite{BFJL24} in its arXiv version~2 and its journal version, and \cite{PPSS21} in the AAAI version; of~\cite{PiSk22} and~\cite{BGPSW} only the abstracts were read, and~\cite{ABCEFW17}, \cite{MSW22} and~\cite{PPS21} were not opened and are cited for what is standard knowledge about them.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are written in Python~3 and are in the repository \url{https://github.com/tatashbar/core-stable-priceable-committees-laminar}, folder \texttt{code/}; each is run from the repository root with \texttt{python3 -I -B code/<name>.py} and its arguments, and needs only the standard library, \texttt{numpy} and \texttt{scipy} (for the floating-point searches). The file \texttt{code/README.md} gives the command and run time of each program, and the saved outputs are in \texttt{code/outputs/}. \texttt{examples\_check.py} checks exactly the small examples (the example after Corollary~\ref{cor:H1}, Example~\ref{ex:sep} with the values $5/4$, $17/10$ and $2/5$ and the MES prices, Remark~\ref{rem:lowest}, the payments of Phragm\'en in open problem~3, and the example on matroids); \texttt{bfjl\_example.py} recomputes sequential Phragm\'en on the profile of Proposition~\ref{prop:bfjl}, checks the certificate and the core of $\W'$, and solves the exact linear program for all committees of size~$12$. \texttt{laminar\_random\_check.py} and \texttt{laminar\_exhaustive.py} (with the module \texttt{lamcheck.py}) are two separately written exact checkers of Theorem~\ref{thm:H}; \texttt{partylist\_check.py} checks Corollary~\ref{cor:party} exactly; \texttt{twophase\_exact.py} and \texttt{twophase\_float.py} test the two-phase rule of Section~\ref{sec:beyond}. \texttt{conjecture\_search.py}, \texttt{rules\_search.py} and \texttt{approval\_laminar.py} are the floating-point searches of Section~\ref{sec:emp}, and \texttt{k3\_mes.py} computes the $k=3$ example there exactly. The modules \texttt{exactlp.py} (an exact rational simplex), \texttt{qstable\_exact.py}, \texttt{qstable\_float.py}, \texttt{corecheck.py} and \texttt{rules.py} are shared. Every program was rerun for this version and its output saved. The proofs establish the results; the programs check examples and finite instances.\par}
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{ABCEFW17} Aziz, H., M. Brill, V. Conitzer, E. Elkind, R. Freeman, and T. Walsh (2017). Justified Representation in Approval-Based Committee Voting. \emph{Social Choice and Welfare} 48(2), 461--485. \href{https://doi.org/10.1007/s00355-016-1019-3}{doi:10.1007/s00355-016-1019-3}.
+\bibitem{BGP26} Becker, P., M. Greger, and D. Peters (2026). Existence of the Core in Approval-Based Committee Elections. Preprint, version~2 of 3 November 2026, \href{https://arxiv.org/abs/2609.11912v2}{arXiv:2609.11912v2}; theorem, proposition and appendix numbers refer to this version.
+\bibitem{BTCGHX25} Berker, R. E., E. Tewolde, V. Conitzer, M. Guo, M. Heule, and L. Xia (2025). On the Edge of Core (Non-)Emptiness: An Automated Reasoning Approach to Approval-Based Multi-Winner Voting. Preprint, version~1 of 18 December 2025, \href{https://arxiv.org/abs/2512.16895v1}{arXiv:2512.16895v1}; main body to appear in the proceedings of AAAI-26.
+\bibitem{BGPSW} Brill, M., P. G\"olz, D. Peters, U. Schmidt-Kraepelin, and K. Wilker (2020). Approval-Based Apportionment. In \emph{Proceedings of the AAAI Conference on Artificial Intelligence} 34(2), 1854--1861. \href{https://doi.org/10.1609/aaai.v34i02.5553}{doi:10.1609/aaai.v34i02.5553}. Revised version, \href{https://arxiv.org/abs/1911.08365}{arXiv:1911.08365}.
+\bibitem{BFJL24} Brill, M., R. Freeman, S. Janson, and M. Lackner (2024). Phragm\'en's Voting Methods and Justified Representation. \emph{Mathematical Programming} 203(1--2), 47--76. \href{https://doi.org/10.1007/s10107-023-01926-8}{doi:10.1007/s10107-023-01926-8}. Preprint \href{https://arxiv.org/abs/2102.12305v2}{arXiv:2102.12305v2}, where Example~6.9 of the journal version is Example~6. Conference version in \emph{AAAI 2017}.
+\bibitem{GY26} G\"olz, P., and H. Yaghoubizade (2026). Approval-Based Apportionment: Like Portioning, Approximately like Committee Voting. Preprint, version~1 of 27 August 2026, \href{https://arxiv.org/abs/2608.27605v1}{arXiv:2608.27605v1}.
+\bibitem{MSW22} Munagala, K., Y. Shen, and K. Wang (2022). Auditing for Core Stability in Participatory Budgeting. In \emph{Web and Internet Economics, WINE 2022}, LNCS 13778, 292--310. Cham: Springer. \href{https://doi.org/10.1007/978-3-031-22832-2_17}{doi:10.1007/978-3-031-22832-2\_17}. Preprint \href{https://arxiv.org/abs/2209.14468}{arXiv:2209.14468}.
+\bibitem{PS20} Peters, D., and P. Skowron (2020). Proportionality and the Limits of Welfarism. In \emph{Proceedings of the 21st ACM Conference on Economics and Computation (EC 2020)}, 793--794 (extended abstract). \href{https://doi.org/10.1145/3391403.3399465}{doi:10.1145/3391403.3399465}. Full version, version~3 of 31 October 2022, \href{https://arxiv.org/abs/1911.11747v3}{arXiv:1911.11747v3}; definition, theorem and proposition numbers refer to it.
+\bibitem{PPS21} Peters, D., G. Pierczy\'nski, and P. Skowron (2021). Proportional Participatory Budgeting with Additive Utilities. In \emph{Advances in Neural Information Processing Systems 34 (NeurIPS 2021)}, 12726--12737. Preprint \href{https://arxiv.org/abs/2008.13276}{arXiv:2008.13276}.
+\bibitem{PPSS21} Peters, D., G. Pierczy\'nski, N. Shah, and P. Skowron (2021). Market-Based Explanations of Collective Decisions. In \emph{Proceedings of the AAAI Conference on Artificial Intelligence} 35(6), 5656--5663. \href{https://doi.org/10.1609/aaai.v35i6.16710}{doi:10.1609/aaai.v35i6.16710}.
+\bibitem{PiSk22} Pierczy\'nski, G., and P. Skowron (2022). Core-Stable Committees under Restricted Domains. In \emph{Web and Internet Economics, WINE 2022}, LNCS 13778, 311--329. Cham: Springer. \href{https://doi.org/10.1007/978-3-031-22832-2_18}{doi:10.1007/978-3-031-22832-2\_18}. Preprint \href{https://arxiv.org/abs/2108.01987}{arXiv:2108.01987}.
+\end{thebibliography}
+
+\end{document}

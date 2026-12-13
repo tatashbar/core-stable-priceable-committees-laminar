@@ -1,0 +1,1 @@
+{'prof': 679, 'nonlam': 542, 'exact': 679, 'noexact': 0, 'starfail': 0, 'Hge2': 589, 'Lused': 260}
