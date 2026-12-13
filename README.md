@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version v1.0, 13 December 2026. Not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25141184 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25141185 .
+
 ## What this is
 
 A note in computational social choice (`paper/core_priceability_laminar.pdf`, with its LaTeX source
