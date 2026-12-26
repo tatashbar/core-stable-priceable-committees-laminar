@@ -102,9 +102,7 @@ and programs were obtained mainly with Astra 6.2; Claude Fable 5.2 carried out t
 proofs, reran the programs, searched for earlier work and made the corrections that came out of the checks
 (credits to earlier work, hypotheses added to several statements, a smaller separating example, the known profile
 of Brill, Freeman, Janson and Lackner in place of a larger example, corrected theorem numbers, and an account of
-the computations limited to what the saved outputs support). The author has read the statements of the results and
-followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line
-verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where needed. The author is responsible for the content and for any errors. The
+the computations limited to what the saved outputs support). The author is responsible for the content and for any errors. The
 results have not yet been peer reviewed. See the section of that name in the note.
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive
